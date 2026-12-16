@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --site-background: #faf9f6;
+  --site-surface: #f2efe9;
+  --site-surface-raised: #fdfcf9;
+  --site-foreground: #141413;
+  --site-muted: #777a72;
+  --site-border: #e6e3dc;
+  --site-accent: #1d4ed8;
+}
+
+.dark {
+  color-scheme: dark;
+  --site-background: #0e0e0d;
+  --site-surface: #181816;
+  --site-surface-raised: #20201d;
+  --site-foreground: #f5f4f0;
+  --site-muted: #a4a49d;
+  --site-border: #272724;
+  --site-accent: #60a5fa;
+}
+
+@theme inline {
+  --color-background: var(--site-background);
+  --color-foreground: var(--site-foreground);
+  --color-paper: var(--site-background);
+  --color-ink: var(--site-foreground);
+  --color-muted: var(--site-muted);
+  --color-line: var(--site-border);
+  --color-accent: var(--site-accent);
+  --font-sans: var(--font-vazirmatn), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[lang="fa"] {
+  --font-sans: var(--font-vazirmatn), var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html[lang="en"] {
+  --font-sans: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--site-background);
+  color: var(--site-foreground);
+}
+
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sun-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes portfolio-image-trail {
+  0% { opacity: 0; transform: translate(-50%, -50%); }
+  16%, 72% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -50%); }
+}
+
+@keyframes portfolio-trail-art-zoom {
+  0% { transform: scale(.94); }
+  20% { transform: scale(1); }
+  75%, 100% { transform: scale(1.08); }
+}
