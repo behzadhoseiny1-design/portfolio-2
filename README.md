@@ -1,4 +1,4 @@
-# Your Name — Portfolio
+# Behzad Dev — Portfolio
 
 A responsive portfolio built with Next.js 16 App Router, TypeScript, Tailwind CSS 4, and Framer Motion. The homepage is divided into small section and layout components, with editable portfolio content in one data module.
 
