@@ -1,6 +1,6 @@
 // Shared portfolio content contracts; edit these shapes when adding new portfolio fields.
 
-import { Key, ReactNode } from "react";
+import type { Key, ReactNode } from "react";
 
 export type PortfolioProfile = {
   name: string;

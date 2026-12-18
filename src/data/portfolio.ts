@@ -49,8 +49,15 @@ export const services: Service[] = [
   },
 ];
 
+
 export const projects: Project[] = [
   {
+    slug: "wordpress-studio",
+    platform: "WordPress",
+    title: "WordPress Studio",
+    metricValue: "2025",
+    metricLabel: "سال پروژه",
+    preview: "وب‌سایت استودیوی خلاق با مدیریت محتوای وردپرس",
     number: "01",
     name: "WordPress Studio",
     category: "WordPress",
@@ -63,6 +70,12 @@ export const projects: Project[] = [
     href: "mailto:hello@behzad.dev?subject=WordPress%20Studio%20project",
   },
   {
+    slug: "next-commerce",
+    platform: "Next.js",
+    title: "Next Commerce",
+    metricValue: "2024",
+    metricLabel: "سال پروژه",
+    preview: "کانسپت فروشگاه آنلاین با تمرکز بر تجربه خرید",
     number: "02",
     name: "Next Commerce",
     category: "Next.js",
@@ -75,6 +88,12 @@ export const projects: Project[] = [
     href: "mailto:hello@behzad.dev?subject=Next%20Commerce%20project",
   },
   {
+    slug: "creative-portfolio",
+    platform: "Frontend",
+    title: "Creative Portfolio",
+    metricValue: "2024",
+    metricLabel: "سال پروژه",
+    preview: "پورتفولیوی خلاق با تایپوگرافی و طراحی واکنش‌گرا",
     number: "03",
     name: "Creative Portfolio",
     category: "Frontend",
@@ -87,6 +106,7 @@ export const projects: Project[] = [
     href: "mailto:hello@behzad.dev?subject=Creative%20Portfolio%20project",
   },
 ];
+
 
 export const principles: Principle[] = [
   {
