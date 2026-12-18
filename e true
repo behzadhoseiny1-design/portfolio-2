@@ -1,0 +1,28 @@
+[33mcommit 15da35e3527f3486405fd1afd4f8ee17f8bda217[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: behzadhoseiny1-design <behzadhoseiny1@gmail.com>
+Date:   Sat Dec 19 00:34:53 2026 +0330
+
+    adding theme toggle animation
+
+ package-lock.json                                  |   120 [32m+[m
+ package.json                                       |     1 [32m+[m
+ project.txt => repomix-output.xml                  | 17906 [32m++++++++++++++++++[m[31m-------------------------------------[m
+ src/app/globals.css                                |    25 [32m+[m
+ src/app/layout.tsx                                 |    21 [32m+[m[31m-[m
+ src/app/page.tsx                                   |    11 [32m+[m[31m-[m
+ src/app/portfolio.css                              |     2 [32m+[m[31m-[m
+ src/components/layout/Footer.tsx                   |    61 [32m+[m[31m-[m
+ src/components/layout/Navbar.tsx                   |     4 [32m+[m[31m-[m
+ src/components/sections/AboutPrinciplesSection.tsx |     2 [32m+[m[31m-[m
+ src/components/sections/ContactCtaSection.tsx      |    48 [32m+[m[31m-[m
+ src/components/sections/FaqSection.tsx             |    99 [32m+[m[31m-[m
+ src/components/sections/HeroSection.tsx            |  1021 [32m++[m[31m--[m
+ src/components/sections/PlatformIntroSection.tsx   |   243 [32m+[m[31m-[m
+ src/components/sections/SelectedWorkSection.tsx    |   419 [32m+[m[31m-[m
+ src/components/sections/ServicesSection.tsx        |    64 [32m+[m[31m-[m
+ src/components/sections/WorkflowSection.tsx        |     4 [32m+[m[31m-[m
+ src/components/ui/LanguageToggle.tsx               |    23 [32m+[m[31m-[m
+ src/components/ui/ThemeToggle.tsx                  |   139 [32m+[m[31m-[m
+ src/data/i18n.ts                                   |     5 [32m+[m[31m-[m
+ src/types/portfolio.ts                             |     6 [32m+[m
+ 21 files changed, 7452 insertions(+), 12772 deletions(-)
