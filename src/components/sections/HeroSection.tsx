@@ -551,7 +551,7 @@ export default function HeroSection({ copy }: { copy: PortfolioCopy }) {
         >
           <nav
             aria-label={copy.navigation.mainLabel}
-            className="flex items-center justify-end gap-6 text-sm font-medium text-neutral-700 max-[760px]:hidden"
+            className="flex items-center justify-end gap-2 text-sm font-medium text-neutral-700 max-[760px]:hidden"
           >
             {navLinks.map((item) => (
               <a

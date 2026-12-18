@@ -454,7 +454,7 @@ export const portfolioContent: Record<Locale, PortfolioCopy> = {
       toggle: "تغییر پوسته",
     },
     language: {
-      toggle: "English",
+      toggle: "EN",
       persian: "فارسی",
       english: "انگلیسی",
     },
