@@ -4,11 +4,11 @@ import type { PortfolioCopy } from "@/data/i18n";
 export default function WorkflowSection({ copy }: { copy: PortfolioCopy }) {
   return (
     <section
-      className="my-3 rounded-xl border border-[#e6e4dc] bg-[var(--site-surface)] px-[clamp(16px,2vw,28px)] py-[88px] max-[760px]:py-[58px]"
+      className="my-3 rounded-xl border border-[#e6e4dc] bg-(--site-surface) px-12 py-22 max-[760px]:py-14.5"
       id="process"
       aria-labelledby="process-title"
     >
-      <div className="mx-auto w-full max-w-[1440px]">
+      <div className="mx-auto w-full max-w-360">
         <Reveal className="mb-10 flex items-end justify-between gap-6 max-[760px]:mb-7">
           <div>
             <p className="portfolio-eyebrow">{copy.workflow.eyebrow}</p>

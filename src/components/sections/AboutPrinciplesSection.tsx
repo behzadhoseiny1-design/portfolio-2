@@ -5,7 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 
 export default function AboutPrinciplesSection({ copy }: { copy: PortfolioCopy }) {
   return (
-    <section className="portfolio-about" id="about" aria-labelledby="about-title">
+    <section className="portfolio-about p-12" id="about" aria-labelledby="about-title">
       <div className="portfolio-container">
         <div className="portfolio-about-story" id="intro">
           <Reveal className="portfolio-about-art">

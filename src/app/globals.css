@@ -2,6 +2,31 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  scroll-behavior: smooth;
+}
+
+/* Smooth RTL / LTR layout transitions */
+
+html,
+body,
+main,
+section,
+header,
+footer,
+nav,
+div,
+article {
+  transition:
+    padding 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-align 350ms ease,
+    border-color 300ms ease;
+}
+
+/* Respect reduced motion */
+
+
 :root {
   color-scheme: light;
   --site-background: #faf9f6;

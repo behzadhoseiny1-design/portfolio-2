@@ -649,7 +649,8 @@ export const portfolioContent: Record<Locale, PortfolioCopy> = {
       socialEyebrow: "من رو اینجاها هم پیدا می‌کنی",
       availability: "برای همکاری فریلنس و تمام‌وقت در دسترسم.",
       conversationEyebrow: "برای شروع گفت‌وگو",
-      conversation: "یه کم از پروژه بگو، از چیزی که می‌خوای بسازی و زمانی که توی ذهنته.",
+      conversation:
+        "یه کم از پروژه بگو، از چیزی که می‌خوای بسازی و زمانی که توی ذهنته.",
       conversationHighlight: "برای شروع همین کافیه.",
     },
     siteHeader: {

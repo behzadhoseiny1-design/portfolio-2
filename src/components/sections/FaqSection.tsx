@@ -1,78 +1,59 @@
-// Accessible question-and-answer accordion; edit questions and answers in portfolio.ts.
+// Accessible question-and-answer accordion powered by @base-ui/react/accordion.
 
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { Accordion } from "@base-ui/react/accordion";
 import Reveal from "@/components/motion/Reveal";
-import { motionConfig } from "@/components/motion/motionConfig";
 import type { PortfolioCopy } from "@/data/i18n";
 
 export default function FaqSection({ copy }: { copy: PortfolioCopy }) {
-  const [openQuestion, setOpenQuestion] = useState<number | null>(0);
+  const isRtl = copy.locale === "fa";
+  const arrow = isRtl ? "↙" : "↗";
 
   return (
-    <section className="portfolio-faq" id="faq" aria-labelledby="faq-title">
+    <section
+      className="portfolio-faq p-12"
+      id="faq"
+      aria-labelledby="faq-title"
+      dir={copy.direction}
+    >
       <div className="portfolio-container portfolio-faq-layout">
         <Reveal className="portfolio-faq-heading">
           <p className="portfolio-eyebrow">{copy.faq.eyebrow}</p>
-          <h2 id="faq-title">{copy.faq.heading}<span>.</span></h2>
+          <h2 id="faq-title">
+            {copy.faq.heading}
+            <span>.</span>
+          </h2>
           <p>{copy.faq.summary}</p>
           <a className="portfolio-text-link" href="#contact">
-            {copy.faq.link} <span aria-hidden="true">↗</span>
+            {copy.faq.link} <span aria-hidden="true">{arrow}</span>
           </a>
         </Reveal>
-        <div className="portfolio-faq-list">
-          {copy.faq.items.map((faq, index) => {
-            const isOpen = openQuestion === index;
-            const answerId = `portfolio-faq-answer-${index}`;
 
-            return (
-              <Reveal key={faq.question} delay={index * 0.05}>
-                <article className="portfolio-faq-item">
-                  <h3>
-                    <button
-                      aria-controls={answerId}
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenQuestion(isOpen ? null : index)}
-                      type="button"
-                    >
-                      <span>{faq.question}</span>
-                      <motion.span
-                        aria-hidden="true"
-                        className="portfolio-faq-chevron"
-                        animate={{ rotate: isOpen ? 45 : 0 }}
-                        transition={{
-                          duration: motionConfig.duration.fast,
-                          ease: motionConfig.ease,
-                        }}
-                      >
-                        +
-                      </motion.span>
-                    </button>
-                  </h3>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        animate={{ height: "auto", opacity: 1 }}
-                        className="portfolio-faq-answer"
-                        exit={{ height: 0, opacity: 0 }}
-                        id={answerId}
-                        initial={{ height: 0, opacity: 0 }}
-                        transition={{
-                          duration: motionConfig.duration.standard,
-                          ease: motionConfig.ease,
-                        }}
-                      >
-                        <p>{faq.answer}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+        <Accordion.Root defaultValue={[0]} className="portfolio-faq-list">
+          {copy.faq.items.map((faq, index) => (
+            <Accordion.Item
+              key={faq.question}
+              value={index}
+              className="portfolio-faq-item"
+            >
+              <Accordion.Header>
+                <Accordion.Trigger className="group">
+                  <span>{faq.question}</span>
+                  <span
+                    aria-hidden="true"
+                    className="portfolio-faq-chevron transition-transform duration-200 group-data-[panel-open]:rotate-45"
+                  >
+                    +
+                  </span>
+                </Accordion.Trigger>
+              </Accordion.Header>
+              <Accordion.Panel className="portfolio-faq-answer">
+                <p>{faq.answer}</p>
+              </Accordion.Panel>
+            </Accordion.Item>
+          ))}
+        </Accordion.Root>
       </div>
     </section>
   );

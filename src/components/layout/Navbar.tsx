@@ -29,9 +29,9 @@ export default function Navbar({ copy }: { copy: PortfolioCopy }) {
         ease: motionConfig.entranceEase,
       }}
     >
-      <div className="portfolio-header-inner">
+      <div className="portfolio-header-inner ">
         <Link
-          className="portfolio-wordmark"
+          className="portfolio-wordmark "
           href="#top"
           aria-label={copy.accessibility.homeLink}
         >

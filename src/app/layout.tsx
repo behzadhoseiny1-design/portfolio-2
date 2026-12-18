@@ -1,4 +1,5 @@
 // Root document, optimized site typography, global motion preference, and SEO metadata.
+export const instant = false;
 
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
@@ -6,6 +7,7 @@ import { Geist, Geist_Mono, Vazirmatn } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import Script from "next/script";
 import AppProviders from "@/components/providers/AppProviders";
+import { getRequestLocale } from "@/data/locale";
 import "./globals.css";
 import "./portfolio.css";
 
@@ -44,11 +46,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const initialLocale = await getRequestLocale();
+  const isRtl = initialLocale === "fa";
+
   return (
     <html
-      lang="fa"
-      dir="rtl"
+      lang={initialLocale}
+      dir={isRtl ? "rtl" : "ltr"}
       suppressHydrationWarning
       className="scroll-pt-24 scroll-smooth max-[620px]:scroll-pt-[4.5rem] motion-reduce:scroll-auto"
     >
@@ -60,9 +65,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body
         className={`${geist.variable} ${geistMono.variable} ${vazirmatn.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
       >
-        <AppProviders initialLocale="fa">
-          <MotionConfig reducedMotion="user">{children}</MotionConfig>
-        </AppProviders>
+        <div className="root isolate min-h-screen">
+          <AppProviders initialLocale={initialLocale}>
+            <MotionConfig reducedMotion="user">{children}</MotionConfig>
+          </AppProviders>
+        </div>
       </body>
     </html>
   );

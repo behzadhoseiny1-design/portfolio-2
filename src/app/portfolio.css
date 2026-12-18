@@ -99,7 +99,7 @@ html[dir="rtl"] h3 {
   place-items: center;
   border-radius: 50%;
   background: var(--portfolio-ink);
-  color: var(--portfolio-accent);
+ color: var(--portfolio-accent);
   font-size: 15px;
   font-weight: 750;
   letter-spacing: -.08em;

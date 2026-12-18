@@ -20,6 +20,12 @@ export type Service = {
 };
 
 export type Project = {
+  slug: Key | null | undefined;
+  platform: string;
+  title: ReactNode;
+  metricValue: ReactNode;
+  metricLabel: ReactNode;
+  preview: ReactNode;
   number: string;
   name: string;
   category: string;
