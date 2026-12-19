@@ -37,7 +37,7 @@ export default function ContactCtaSection({ copy }: { copy: PortfolioCopy }) {
     >
       <div className="portfolio-container portfolio-contact-inner">
         <Reveal>
-          <p className="portfolio-eyebrow">
+          <p className="portfolio-eyebrow ">
             <span className="portfolio-status-dot" /> {copy.contact.eyebrow}
           </p>
           <h2 id="contact-title">{copy.contact.heading}</h2>

@@ -12,6 +12,7 @@ import FaqSection from "@/components/sections/FaqSection";
 import ContactCtaSection from "@/components/sections/ContactCtaSection";
 import { portfolioContent } from "@/data/i18n";
 import { getRequestLocale } from "@/data/locale";
+import LanguageContentTransition from "@/components/LanguageContentTransition";
 
 export default function Home() {
   return (
@@ -25,16 +26,19 @@ async function LocalizedHome() {
   const locale = await getRequestLocale();
   const copy = portfolioContent[locale];
 
-  return (
-    <div
-      className="portfolio-shell mx-auto w-[min(calc(100%-64px),1440px)] text-foreground max-[760px]:w-[calc(100%-40px)] max-[500px]:w-[calc(100%-36px)] [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-offset-4 [&_*:focus-visible]:outline-[#718a42]"
-      id="top"
-    >
+ 
+return (
+  <div
+    className="portfolio-shell mx-auto w-[min(calc(100%-64px),1440px)] text-foreground max-[760px]:w-[calc(100%-40px)] max-[500px]:w-[calc(100%-36px)] [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-offset-4 [&_*:focus-visible]:outline-[#718a42]"
+    id="top"
+  >
+    <LanguageContentTransition>
       <a className="portfolio-skip-link" href="#main">
         {copy.navigation.skipToContent}
       </a>
+
       <main id="main">
-        <div className="portfolio-container ">
+        <div className="portfolio-container">
           <HeroSection copy={copy} />
         </div>
         <PlatformIntroSection copy={copy} />
@@ -45,7 +49,10 @@ async function LocalizedHome() {
         <FaqSection copy={copy} />
         <ContactCtaSection copy={copy} />
       </main>
+
       <Footer copy={copy} />
-    </div>
-  );
+    </LanguageContentTransition>
+  </div>
+);
+
 }
